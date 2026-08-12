@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>My Expense Tracker</h1>
+
+  <!-- Expense Form -->
+  <div class="form-section">
+    <input id="amount" type="number" placeholder="Enter amount (₹)">
+    <select id="category">
+      <option value="">Select Category</option>
+      <option>Food</option>
+      <option>Travel</option>
+      <option>Shopping</option>
+      <option>Education</option>
+      <option>Bills</option>
+      <option>Entertainment</option>
+      <option>Other</option>
+    </select>
+    <input id="date" type="date">
+    <input id="description" type="text" placeholder="Enter description">
+    <button onclick="addExpense()">Add Expense</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard">
+    <p>Today's Total: ₹<span id="todayTotal">0</span></p>
+    <p>This Month's Total: ₹<span id="monthTotal">0</span></p>
+    <p>Number of Expenses: <span id="expenseCount">0</span></p>
+    <p>Overall Total: ₹<span id="overallTotal">0</span></p>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <select id="filter" onchange="applyFilter()">
+      <option value="all">All</option>
+      <option value="today">Today</option>
+      <option value="month">This Month</option>
+      <option value="Food">Food</option>
+      <option value="Travel">Travel</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Education">Education</option>
+      <option value="Bills">Bills</option>
+      <option value="Entertainment">Entertainment</option>
+      <option value="Other">Other</option>
+    </select>
+    <input id="search" type="text" placeholder="Search..." onkeyup="applyFilter()">
+  </div>
+
+  <!-- Expense List -->
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Amount (₹)</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="expenseList"></tbody>
+  </table>
+
+  <p id="noExpenses">No expenses recorded yet.</p>
+
+  <script src="script.js"></script>
+</body>
+</html>
